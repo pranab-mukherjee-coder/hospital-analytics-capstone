@@ -1,0 +1,217 @@
+==============================================================================
+  HOSPITAL ANALYTICS CAPSTONE — PHASE 1: SQL ANALYTICS LAYER
+  Generated: 2026-04-23 08:54:29
+  Database : C:\Users\Pranab\hospital_capstone\phase1\hospital.db
+  Log file : C:\Users\Pranab\hospital_capstone\outputs\phase1_output.txt
+==============================================================================
+
+── STEP 1: Creating schema ─────────────────────────────────────────────
+  ✓ Schema created  (patients, visits, billing + 6 indexes)
+
+── STEP 2: Loading CSVs ────────────────────────────────────────────────
+  ✓ Loaded patients   — 5,000 rows, 7 columns
+  ✓ Loaded visits     — 25,000 rows, 8 columns
+  ✓ Loaded billing    — 25,000 rows, 7 columns
+
+── STEP 3: Validating load ─────────────────────────────────────────────
+  ✓ patients     row count: 5,000
+  ✓ visits       row count: 25,000
+  ✓ billing      row count: 25,000
+
+==============================================================================
+  Database Summary — Table Statistics
+==============================================================================
+table_name  row_count  column_count
+  patients       5000             7
+    visits      25000             8
+   billing      25000             7
+
+  ↳ 3 row(s) returned
+
+==============================================================================
+  Null Value Summary — billing table
+==============================================================================
+ total_billing_rows  null_approved_amount  null_payment_days
+              25000                  1318                790
+
+  ↳ 1 row(s) returned
+
+
+██████████████████████████████████████████████████████████████████████████████
+  SECTION A — OPERATIONAL ANALYSIS  (Q01–Q05)
+██████████████████████████████████████████████████████████████████████████████
+
+==============================================================================
+  [Q01] Top 10 Departments by Total Visit Volume
+==============================================================================
+ department  total_visits  pct_of_total
+    General          4228         16.91
+         ER          4220         16.88
+  Neurology          4165         16.66
+Orthopedics          4164         16.66
+ Cardiology          4159         16.64
+        ICU          4064         16.26
+
+  ↳ 6 row(s) returned
+
+==============================================================================
+  [Q02] Top 5 Departments by Average Length of Stay (hours)
+==============================================================================
+ department  avg_los_hours  visit_count
+  Neurology          19.72         4165
+Orthopedics          19.66         4164
+ Cardiology          19.60         4159
+         ER          19.53         4220
+    General          19.43         4228
+
+  ↳ 5 row(s) returned
+
+==============================================================================
+  [Q03] Percentage of High-Risk Visits per Department
+==============================================================================
+ department  total_visits  high_risk_visits  high_risk_pct
+        ICU          4064               845          20.79
+         ER          4220               872          20.66
+  Neurology          4165               846          20.31
+Orthopedics          4164               842          20.22
+    General          4228               839          19.84
+ Cardiology          4159               790          18.99
+
+  ↳ 6 row(s) returned
+
+==============================================================================
+  [Q04] Average Visits per Patient by City
+==============================================================================
+     city  patient_count  total_visits  avg_visits_per_patient
+     Pune            831          4221                    5.08
+Hyderabad            869          4370                    5.03
+   Mumbai            822          4122                    5.01
+Bangalore            840          4205                    5.01
+  Chennai            801          3975                    4.96
+    Delhi            837          4107                    4.91
+
+  ↳ 6 row(s) returned
+
+==============================================================================
+  [Q05] Top 10 Doctors by High-Risk Visit Count
+==============================================================================
+ doctor_id  high_risk_visits  unique_patients                             departments_covered
+       174                71               69 General,Orthopedics,Cardiology,ICU,Neurology,ER
+       198                69               68 Neurology,ICU,ER,Cardiology,Orthopedics,General
+       169                68               68 Cardiology,Orthopedics,Neurology,ICU,General,ER
+       177                67               66 General,Neurology,ER,ICU,Orthopedics,Cardiology
+       135                65               65 Cardiology,General,ER,Neurology,ICU,Orthopedics
+       105                65               65 Orthopedics,ICU,Neurology,Cardiology,ER,General
+       188                64               63 Cardiology,ER,Neurology,Orthopedics,ICU,General
+       180                64               64 ER,Orthopedics,ICU,Neurology,General,Cardiology
+       131                62               61 ICU,Orthopedics,Neurology,ER,Cardiology,General
+       178                61               60 ER,Orthopedics,Cardiology,ICU,General,Neurology
+
+  ↳ 10 row(s) returned
+
+
+██████████████████████████████████████████████████████████████████████████████
+  SECTION B — FINANCIAL ANALYSIS  (Q06–Q10)
+██████████████████████████████████████████████████████████████████████████████
+
+==============================================================================
+  [Q06] Top 10 Insurance Providers by Total Billed Amount
+==============================================================================
+insurance_provider  total_bills   total_billed  avg_bill_amount
+         MediCareX         6532 134,591,163.08        20,604.89
+           CareOne         6283 130,707,992.64        20,803.44
+        HealthPlus         6220 130,180,740.75        20,929.38
+        SecureLife         5965 126,289,039.58        21,171.67
+
+  ↳ 4 row(s) returned
+
+==============================================================================
+  [Q07] Top 5 Insurance Providers by Claim Rejection Rate
+==============================================================================
+insurance_provider  total_claims  rejected_claims  rejection_rate_pct
+        SecureLife          5965              936               15.69
+         MediCareX          6532              996               15.25
+        HealthPlus          6220              931               14.97
+           CareOne          6283              934               14.87
+
+  ↳ 4 row(s) returned
+
+==============================================================================
+  [Q08] Average Payment Days Delay by Insurance Provider
+==============================================================================
+insurance_provider  total_bills  null_payment_days  avg_payment_days  min_payment_days  max_payment_days
+        SecureLife         5785                  0             13.08              1.00             53.00
+        HealthPlus         6000                  0             13.08              1.00             51.00
+           CareOne         6099                  0             13.03              1.00             49.00
+         MediCareX         6326                  0             13.01              1.00             55.00
+
+  ↳ 4 row(s) returned
+
+==============================================================================
+  [Q09] Revenue Realization Ratio (approved / billed) by Department
+==============================================================================
+ department  total_billed  total_approved  realization_rate_pct
+        ICU 80,508,666.87   63,166,516.84                 78.46
+         ER 83,745,346.56   65,672,329.38                 78.42
+    General 82,669,228.09   64,690,870.95                 78.25
+Orthopedics 83,392,410.45   65,211,585.83                 78.20
+  Neurology 82,821,225.52   64,708,778.69                 78.13
+ Cardiology 81,632,263.84   63,705,806.68                 78.04
+
+  ↳ 6 row(s) returned
+
+==============================================================================
+  [Q10] Top 10 Visits: Billed > 0 but Approved = 0 or NULL (Revenue at Risk)
+==============================================================================
+ bill_id  visit_id  department visit_type claim_status  billed_amount  approved_amount billing_date
+    1570      1570     General        OPD         Paid      78,054.79              NaN   2025-05-19
+   18381     18381     General         ER     Rejected      68,213.53             0.00   2025-02-06
+   15092     15092   Neurology        ICU         Paid      66,410.33              NaN   2025-06-05
+    2638      2638   Neurology        OPD         Paid      65,167.44              NaN   2025-06-03
+    8089      8089          ER         ER         Paid      62,661.81              NaN   2025-05-10
+   19310     19310         ICU        OPD         Paid      60,510.22              NaN   2025-01-29
+   24623     24623   Neurology        ICU         Paid      58,275.40              NaN   2025-09-24
+   18189     18189   Neurology        ICU         Paid      57,521.12              NaN   2025-10-13
+   14702     14702 Orthopedics        OPD         Paid      56,848.91              NaN   2026-01-19
+    5131      5131 Orthopedics         ER         Paid      56,736.52              NaN   2025-12-17
+
+  ↳ 10 row(s) returned
+
+
+██████████████████████████████████████████████████████████████████████████████
+  SECTION C — DATA QUALITY & INTEGRITY CHECKS  (Q11–Q15)
+██████████████████████████████████████████████████████████████████████████████
+
+==============================================================================
+  [Q11] Visits with No Corresponding Billing Record (Orphaned Visits)
+==============================================================================
+  ✓ No orphaned visits found — every visit has a billing record.
+
+==============================================================================
+  [Q12] Billing Records with No Corresponding Visit (Orphaned Billing)
+==============================================================================
+  ✓ No orphaned billing records found — every bill links to a valid visit.
+
+==============================================================================
+  [Q13] Patients with Duplicate patient_id Values
+==============================================================================
+  ✓ No duplicate patient_id values — primary key integrity confirmed.
+
+==============================================================================
+  [Q14] Records with Missing or Non-Positive length_of_stay_hours / payment_days
+==============================================================================
+source_table           field_name  total_records  null_count  zero_or_negative
+      visits length_of_stay_hours          25000           0                 0
+     billing         payment_days          25000         790                 0
+
+  ↳ 2 row(s) returned
+
+==============================================================================
+  [Q15] Visits Linked to Patients with Missing insurance_provider
+==============================================================================
+  ✓ All patients have a valid insurance_provider.
+
+==============================================================================
+  Phase 1 complete.  All 15 queries executed successfully.
+  Output saved to: C:\Users\Pranab\hospital_capstone\outputs\phase1_output.txt
+==============================================================================

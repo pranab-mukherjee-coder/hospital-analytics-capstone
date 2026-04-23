@@ -1,0 +1,16 @@
+{
+  "audit_timestamp": "2026-04-23T04:03:01.991543+00:00",
+  "schema_version": "1.0",
+  "models": {
+    "risk_model": {
+      "artifact": "C:\\Users\\Pranab\\hospital_capstone\\models\\risk_model.pkl",
+      "exists": true,
+      "size_mb": 13.67
+    },
+    "claim_model": {
+      "artifact": "C:\\Users\\Pranab\\hospital_capstone\\models\\claim_model.pkl",
+      "exists": true,
+      "size_mb": 25.28
+    }
+  }
+}

@@ -1,0 +1,10 @@
+fastapi==0.136.0
+uvicorn[standard]==0.44.0
+pydantic==2.13.2
+scikit-learn==1.8.0
+imbalanced-learn==0.14.1
+joblib==1.5.3
+numpy==2.4.4
+pandas==3.0.2
+shap==0.51.0
+scipy==1.17.1

@@ -1,0 +1,201 @@
+================================================================================
+  HOSPITAL ANALYTICS — PHASE 1 RESULTS SUMMARY
+================================================================================
+
+
+────────────────────────────────────────────────────────────────────────────────
+  Top 10 Departments by Visit Volume
+  Query ID: A1_top_dept_visit_volume
+  Rows returned: 6
+────────────────────────────────────────────────────────────────────────────────
+ department  total_visits  pct_of_total
+    General          4228         16.91
+         ER          4220         16.88
+  Neurology          4165         16.66
+Orthopedics          4164         16.66
+ Cardiology          4159         16.64
+        ICU          4064         16.26
+
+
+────────────────────────────────────────────────────────────────────────────────
+  Top 5 Departments by Avg Length of Stay
+  Query ID: A2_top_dept_avg_los
+  Rows returned: 5
+────────────────────────────────────────────────────────────────────────────────
+ department  avg_los_hours  avg_los_days  visit_count
+  Neurology          19.72          0.82         4165
+Orthopedics          19.66          0.82         4164
+ Cardiology          19.60          0.82         4159
+         ER          19.53          0.81         4220
+    General          19.43          0.81         4228
+
+
+────────────────────────────────────────────────────────────────────────────────
+  High Risk Visit % by Department
+  Query ID: A3_high_risk_pct_by_dept
+  Rows returned: 6
+────────────────────────────────────────────────────────────────────────────────
+ department  total_visits  high_risk_visits  high_risk_pct
+        ICU          4064               845          20.79
+         ER          4220               872          20.66
+  Neurology          4165               846          20.31
+Orthopedics          4164               842          20.22
+    General          4228               839          19.84
+ Cardiology          4159               790          18.99
+
+
+────────────────────────────────────────────────────────────────────────────────
+  Avg Visits per Patient by City
+  Query ID: A4_avg_visits_per_patient_by_city
+  Rows returned: 6
+────────────────────────────────────────────────────────────────────────────────
+     city  total_visits  unique_patients  avg_visits_per_patient
+     Pune          4221              824                    5.12
+Hyderabad          4370              864                    5.06
+Bangalore          4205              837                    5.02
+  Chennai          3975              792                    5.02
+   Mumbai          4122              821                    5.02
+    Delhi          4107              829                    4.95
+
+
+────────────────────────────────────────────────────────────────────────────────
+  Top 10 Doctors Handling High-Risk Visits
+  Query ID: A5_doctors_high_risk
+  Rows returned: 10
+────────────────────────────────────────────────────────────────────────────────
+ doctor_id  high_risk_visits  pct_of_all_high_risk
+       174                71                  1.41
+       198                69                  1.37
+       169                68                  1.35
+       177                67                  1.33
+       135                65                  1.29
+       105                65                  1.29
+       188                64                  1.27
+       180                64                  1.27
+       131                62                  1.23
+       178                61                  1.21
+
+
+────────────────────────────────────────────────────────────────────────────────
+  Top Insurers by Total Billed Amount
+  Query ID: B1_top_insurer_billed
+  Rows returned: 4
+────────────────────────────────────────────────────────────────────────────────
+insurance_provider  total_claims  total_billed  avg_billed_per_claim  pct_of_total_billed
+         MediCareX          6532  134591163.08              20604.89                25.80
+           CareOne          6283  130707992.64              20803.44                25.05
+        HealthPlus          6220  130180740.75              20929.38                24.95
+        SecureLife          5965  126289039.58              21171.67                24.20
+
+
+────────────────────────────────────────────────────────────────────────────────
+  Top 5 Insurers by Claim Rejection Rate
+  Query ID: B2_insurer_rejection_rate
+  Rows returned: 4
+────────────────────────────────────────────────────────────────────────────────
+insurance_provider  total_claims  rejected_claims  rejection_rate_pct
+        SecureLife          5965              936               15.69
+         MediCareX          6532              996               15.25
+        HealthPlus          6220              931               14.97
+           CareOne          6283              934               14.87
+
+
+────────────────────────────────────────────────────────────────────────────────
+  Avg Payment Delay by Insurance Provider
+  Query ID: B3_avg_payment_delay_by_insurer
+  Rows returned: 4
+────────────────────────────────────────────────────────────────────────────────
+insurance_provider  total_claims  missing_payment_days  avg_payment_days  min_payment_days  max_payment_days
+        SecureLife          5965                   180             13.08               1.0              53.0
+        HealthPlus          6220                   220             13.08               1.0              51.0
+           CareOne          6283                   184             13.03               1.0              49.0
+         MediCareX          6532                   206             13.01               1.0              55.0
+
+
+────────────────────────────────────────────────────────────────────────────────
+  Revenue Realization Rate by Department
+  Query ID: B4_revenue_realization_by_dept
+  Rows returned: 6
+────────────────────────────────────────────────────────────────────────────────
+ department  total_billed  total_approved  realization_rate_pct  revenue_gap
+ Cardiology   86071256.19     63705806.68                 74.02  22365449.51
+         ER   88686960.35     65672329.38                 74.05  23014630.97
+  Neurology   87310048.09     64708778.69                 74.11  22601269.40
+    General   87131451.86     64690870.95                 74.25  22440580.91
+Orthopedics   87811455.80     65211585.83                 74.26  22599869.97
+        ICU   84757763.76     63166516.84                 74.53  21591246.92
+
+
+────────────────────────────────────────────────────────────────────────────────
+  High-Billed Visits with Zero/Null Approved Amount
+  Query ID: B5_high_billed_zero_approved
+  Rows returned: 766
+────────────────────────────────────────────────────────────────────────────────
+ bill_id  visit_id  department insurance_provider  billed_amount  approved_amount claim_status billing_date
+    1570      1570     General         HealthPlus       78054.79              0.0         Paid   2025-05-19
+   18381     18381     General         HealthPlus       68213.53              0.0     Rejected   2025-02-06
+   15092     15092   Neurology            CareOne       66410.33              0.0         Paid   2025-06-05
+    2638      2638   Neurology            CareOne       65167.44              0.0         Paid   2025-06-03
+    8089      8089          ER         HealthPlus       62661.81              0.0         Paid   2025-05-10
+   19310     19310         ICU          MediCareX       60510.22              0.0         Paid   2025-01-29
+   24623     24623   Neurology         SecureLife       58275.40              0.0         Paid   2025-09-24
+   18189     18189   Neurology         HealthPlus       57521.12              0.0         Paid   2025-10-13
+   14702     14702 Orthopedics         HealthPlus       56848.91              0.0         Paid   2026-01-19
+    5131      5131 Orthopedics          MediCareX       56736.52              0.0         Paid   2025-12-17
+    6718      6718     General         HealthPlus       54899.27              0.0         Paid   2026-01-09
+    2448      2448 Orthopedics         HealthPlus       54838.81              0.0         Paid   2025-06-24
+   21907     21907         ICU          MediCareX       54547.20              0.0         Paid   2025-05-04
+    1240      1240   Neurology          MediCareX       54472.48              0.0         Paid   2025-09-14
+    8775      8775  Cardiology            CareOne       53682.81              0.0         Paid   2025-05-14
+    3017      3017     General         HealthPlus       53283.60              0.0         Paid   2025-10-18
+    4261      4261          ER          MediCareX       52644.27              0.0         Paid   2025-07-28
+   13685     13685         ICU         HealthPlus       52579.12              0.0         Paid   2025-01-20
+   21670     21670  Cardiology         HealthPlus       52038.03              0.0      Pending   2026-01-01
+   21672     21672  Cardiology         HealthPlus       51214.90              0.0         Paid   2025-09-07
+
+
+────────────────────────────────────────────────────────────────────────────────
+  Visits with No Billing Record (DQ Check)
+  Query ID: C1_visits_missing_billing
+  Rows returned: 0
+────────────────────────────────────────────────────────────────────────────────
+  [No rows returned — this is expected for some data quality checks]
+
+
+────────────────────────────────────────────────────────────────────────────────
+  Orphan Billing Records with No Visit (DQ Check)
+  Query ID: C2_orphan_billing_records
+  Rows returned: 0
+────────────────────────────────────────────────────────────────────────────────
+  [No rows returned — this is expected for some data quality checks]
+
+
+────────────────────────────────────────────────────────────────────────────────
+  Duplicate Patient IDs (DQ Check)
+  Query ID: C3_duplicate_patients
+  Rows returned: 0
+────────────────────────────────────────────────────────────────────────────────
+  [No rows returned — this is expected for some data quality checks]
+
+
+────────────────────────────────────────────────────────────────────────────────
+  Missing / Invalid Field Summary (DQ Check)
+  Query ID: C4_missing_invalid_fields
+  Rows returned: 3
+────────────────────────────────────────────────────────────────────────────────
+          field_name  total_records  invalid_count  invalid_pct
+length_of_stay_hours          25000              0         0.00
+        payment_days          25000            790         3.16
+     approved_amount          25000           1318         5.27
+
+
+────────────────────────────────────────────────────────────────────────────────
+  Visits with Missing Insurance Provider (DQ Check)
+  Query ID: C5_visits_missing_insurer
+  Rows returned: 0
+────────────────────────────────────────────────────────────────────────────────
+  [No rows returned — this is expected for some data quality checks]
+
+================================================================================
+  PHASE 1 COMPLETE — ALL QUERIES EXECUTED
+================================================================================

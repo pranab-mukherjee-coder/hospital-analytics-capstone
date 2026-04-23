@@ -1,0 +1,54 @@
+{
+  "model_name": "risk_model",
+  "target": "risk_score",
+  "classes": [
+    "Low",
+    "Medium",
+    "High"
+  ],
+  "numeric_features": [
+    "age",
+    "chronic_flag",
+    "length_of_stay_hours",
+    "visit_frequency",
+    "avg_los_per_patient",
+    "days_since_registration",
+    "visit_month",
+    "visit_quarter"
+  ],
+  "categorical_features": [
+    "gender",
+    "city",
+    "insurance_provider",
+    "department",
+    "visit_type"
+  ],
+  "all_features": [
+    "age",
+    "chronic_flag",
+    "length_of_stay_hours",
+    "visit_frequency",
+    "avg_los_per_patient",
+    "days_since_registration",
+    "visit_month",
+    "visit_quarter",
+    "gender",
+    "city",
+    "insurance_provider",
+    "department",
+    "visit_type"
+  ],
+  "split_strategy": "time-based on visit_date (80% train / 20% test)",
+  "class_weight": "balanced",
+  "best_params": {
+    "clf__max_depth": 10,
+    "clf__min_samples_leaf": 3,
+    "clf__n_estimators": 200
+  },
+  "eval_f1_macro": {
+    "logistic_regression": 0.32120629246668236,
+    "random_forest": 0.33124608668358657,
+    "random_forest_tuned": 0.33257268116780425
+  },
+  "leakage_note": "No billing columns used \u2014 leakage prevented"
+}
